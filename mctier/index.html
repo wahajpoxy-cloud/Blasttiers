@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Blast Tier</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
+body{background:#08090c;color:white}
+nav{
+  height:70px;background:#111318;border-bottom:1px solid #292c34;
+  display:flex;align-items:center;padding:0 7%;gap:35px
+}
+.logo{font-size:25px;font-weight:bold;color:#ff3333}
+nav a{color:#aaa;text-decoration:none;cursor:pointer}
+nav a:hover{color:white}
+
+.container{width:86%;margin:35px auto}
+
+.hero{
+  background:linear-gradient(135deg,#181a20,#0d0e12);
+  border:1px solid #292c34;border-radius:15px;padding:30px;
+  margin-bottom:25px
+}
+.hero h1{font-size:42px}
+.hero h1 span{color:#ff3333}
+.hero p{color:#888;margin-top:8px}
+
+.actions{
+  display:flex;gap:12px;margin:25px 0
+}
+
+button{
+  border:0;border-radius:7px;padding:12px 18px;
+  cursor:pointer;font-weight:bold
+}
+
+.add{background:#ff3333;color:white}
+.add:hover{background:#e52222}
+
+.search{
+  flex:1;background:#111318;border:1px solid #30333c;
+  color:white;padding:12px;border-radius:7px;outline:none
+}
+
+.kits{
+  display:flex;gap:8px;overflow:auto;margin-bottom:20px
+}
+.kit{
+  background:#14161b;color:#aaa;border:1px solid #292c34
+}
+.kit.active,.kit:hover{
+  background:#ff3333;color:white
+}
+
+table{
+  width:100%;border-collapse:collapse;background:#101217;
+  border:1px solid #292c34
+}
+th{
+  padding:16px;text-align:left;color:#777;background:#15171d
+}
+td{padding:16px;border-top:1px solid #252831}
+
+.player{
+  color:white;font-weight:bold;cursor:pointer
+}
+.player:hover{color:#ff3333}
+
+.region{color:#777}
+
+.tier{
+  display:inline-block;min-width:45px;text-align:center;
+  padding:7px;border-radius:5px;font-weight:bold
+}
+
+.HT1{background:#8b1111}
+.LT1{background:#b51d1d}
+.HT2{background:#d34b16}
+.LT2{background:#e36a19}
+.HT3{background:#c79618}
+.LT3{background:#a89718}
+.HT4{background:#368f48}
+.LT4{background:#26703a}
+.HT5{background:#2466a3}
+.LT5{background:#174b78}
+
+.modal{
+  display:none;position:fixed;inset:0;
+  background:#000b;align-items:center;justify-content:center;
+  padding:20px
+}
+.box{
+  width:500px;max-width:100%;
+  background:#111318;border:1px solid #30333c;
+  border-radius:12px;padding:25px
+}
+.box h2{margin-bottom:20px}
+
+input,select{
+  width:100%;padding:12px;margin:7px 0 14px;
+  background:#08090c;color:white;
+  border:1px solid #30333c;border-radius:6px
+}
+
+.grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px
+}
+
+.form-buttons{
+  display:flex;gap:10px;margin-top:10px
+}
+.save{background:#ff3333;color:white}
+.cancel{background:#292c34;color:white}
+
+.close{
+  float:right;background:none;color:#888;font-size:20px
+}
+
+.delete{
+  background:#292c34;color:#ff5555;padding:7px 10px
+}
+
+footer{
+  text-align:center;color:#555;padding:40px
+}
+
+@media(max-width:700px){
+  .container{width:94%}
+  nav{padding:0 4%}
+  nav a{display:none}
+  .hero h1{font-size:32px}
+  .grid{grid-template-columns:1fr}
+  .actions{flex-direction:column}
+  th:nth-child(3),td:nth-child(3){display:none}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">⚡ BLAST TIER</div>
+  <a>Home</a>
+  <a>Rankings</a>
+  <a>Players</a>
+  <a>Tier Tests</a>
+</nav>
+
+<div class="container">
+
+<div class="hero">
+  <h1>Blast <span>Tier</span></h1>
+  <p>Minecraft PvP Rankings</p>
+</div>
+
+<div class="actions">
+  <button class="add" onclick="openAdd()">＋ Add Player</button>
+
+  <input
+    class="search"
+    id="search"
+    placeholder="Search player..."
+    oninput="showPlayers()"
+  >
+</div>
+
+<div class="kits">
+  <button class="kit active" onclick="setKit('Overall',this)">Overall</button>
+  <button class="kit" onclick="setKit('Sword',this)">⚔ Sword</button>
+  <button class="kit" onclick="setKit('Axe',this)">🪓 Axe</button>
+  <button class="kit" onclick="setKit('Pot',this)">🧪 Pot</button>
+  <button class="kit" onclick="setKit('NethPot',this)">🔥 NethPot</button>
+  <button class="kit" onclick="setKit('UHC',this)">🛡 UHC</button>
+  <button class="kit" onclick="setKit('SMP',this)">⛏ SMP</button>
+  <button class="kit" onclick="setKit('Crystal',this)">💎 Crystal</button>
+  <button class="kit" onclick="setKit('Mace',this)">🔨 Mace</button>
+</div>
+
+<table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>Player</th>
+  <th>Region</th>
+  <th id="tierTitle">Overall</th>
+  <th>Points</th>
+  <th>Action</th>
+</tr>
+</thead>
+
+<tbody id="players"></tbody>
+</table>
+
+</div>
+
+<footer>
+  © 2026 Blast Tier
+</footer>
+
+
+<!-- ADD PLAYER MODAL -->
+
+<div class="modal" id="modal">
+
+<div class="box">
+
+<button class="close" onclick="closeAdd()">×</button>
+
+<h2>Add Player</h2>
+
+<input id="name" placeholder="Player name">
+
+<input id="ign" placeholder="Minecraft IGN">
+
+<input id="region" placeholder="Region (EU / NA / AS / etc.)">
+
+<div class="grid">
+
+<div>
+<label>Sword</label>
+<select id="Sword">
+<option>Unranked</option>
+<option>HT1</option><option>LT1</option>
+<option>HT2</option><option>LT2</option>
+<option>HT3</option><option>LT3</option>
+<option>HT4</option><option>LT4</option>
+<option>HT5</option><option>LT5</option>
+</select>
+</div>
+
+<div>
+<label>Axe</label>
+<select id="Axe">
+<option>Unranked</option>
+<option>HT1</option><option>LT1</option>
+<option>HT2</option><option>LT2</option>
+<option>HT3</option><option>LT3</option>
+<option>HT4</option><option>LT4</option>
+<option>HT5</option><option>LT5</option>
+</select>
+</div>
+
+<div>
+<label>Pot</label>
+<select id="Pot">
+<option>Unranked</option>
+<option>HT1</option><option>LT1</option>
+<option>HT2</option><option>LT2</option>
+<option>HT3</option><option>LT3</option>
+<option>HT4</option><option>LT4</option>
+<option>HT5</option><option>LT5</option>
+</select>
+</div>
+
+<div>
+<label>NethPot</label>
+<select id="NethPot">
+<option>Unranked</option>
+<option>HT1</option><option>LT1</option>
+<option>HT2</option><option>LT2</option>
+<option>HT3</option><option>LT3</option>
+<option>HT4</option><option>LT4</option>
+<option>HT5</option><option>LT5</option>
+</select>
+</div>
+
+<div>
+<label>UHC</label>
+<select id="UHC">
+<option>Unranked</option>
+<option>HT1</option><option>LT1</option>
+<option>HT2</option><option>LT2</option>
+<option>HT3</option><option>LT3</option>
+<option>HT4</option><option>LT4</option>
+<option>HT5</option><option>LT5</option>
+</select>
+</div>
+
+<div>
+<label>SMP</label>
+<select id="SMP">
+<option>Unranked</option>
+<option>HT1</option><option>LT1</option>
+<option>HT2</option><option>LT2</option>
+<option>HT3</option><option>LT3</option>
+<option>HT4</option><option>LT4</option>
+<option>HT5</option><option>LT5</option>
+</select>
+</div>
+
+<div>
+<label>Crystal</label>
+<select id="Crystal">
+<option>Unranked</option>
+<option>HT1</option><option>LT1</option>
+<option>HT2</option><option>LT2</option>
+<option>HT3</option><option>LT3</option>
+<option>HT4</option><option>LT4</option>
+<option>HT5</option><option>LT5</option>
+</select>
+</div>
+
+<div>
+<label>Mace</label>
+<select id="Mace">
+<option>Unranked</option>
+<option>HT1</option><option>LT1</option>
+<option>HT2</option><option>LT2</option>
+<option>HT3</option><option>LT3</option>
+<option>HT4</option><option>LT4</option>
+<option>HT5</option><option>LT5</option>
+</select>
+</div>
+
+</div>
+
+<input id="points" type="number" placeholder="Points">
+
+<div class="form-buttons">
+<button class="save" onclick="addPlayer()">Add Player</button>
+<button class="cancel" onclick="closeAdd()">Cancel</button>
+</div>
+
+</div>
+</div>
+
+
+<script>
+
+let players = JSON.parse(localStorage.getItem("blastPlayers")) || [];
+
+let currentKit = "Overall";
+
+
+function openAdd(){
+  document.getElementById("modal").style.display="flex";
+}
+
+
+function closeAdd(){
+  document.getElementById("modal").style.display="none";
+}
+
+
+function addPlayer(){
+
+  let name=document.getElementById("name").value.trim();
+  let ign=document.getElementById("ign").value.trim();
+  let region=document.getElementById("region").value.trim();
+  let points=document.getElementById("points").value || 0;
+
+  if(!name){
+    alert("Please enter player name!");
+    return;
+  }
+
+  let player={
+    name:name,
+    ign:ign,
+    region:region || "N/A",
+    points:Number(points),
+
+    Sword:document.getElementById("Sword").value,
+    Axe:document.getElementById("Axe").value,
+    Pot:document.getElementById("Pot").value,
+    NethPot:document.getElementById("NethPot").value,
+    UHC:document.getElementById("UHC").value,
+    SMP:document.getElementById("SMP").value,
+    Crystal:document.getElementById("Crystal").value,
+    Mace:document.getElementById("Mace").value
+  };
+
+  players.push(player);
+
+  save();
+
+  closeAdd();
+
+  clearForm();
+
+  showPlayers();
+}
+
+
+function clearForm(){
+
+  document.getElementById("name").value="";
+  document.getElementById("ign").value="";
+  document.getElementById("region").value="";
+  document.getElementById("points").value="";
+
+  ["Sword","Axe","Pot","NethPot","UHC","SMP","Crystal","Mace"]
+  .forEach(x=>{
+    document.getElementById(x).value="Unranked";
+  });
+}
+
+
+function save(){
+  localStorage.setItem("blastPlayers",JSON.stringify(players));
+}
+
+
+function setKit(kit,button){
+
+  currentKit=kit;
+
+  document.querySelectorAll(".kit")
+  .forEach(x=>x.classList.remove("active"));
+
+  button.classList.add("active");
+
+  document.getElementById("tierTitle").innerText=
+    kit==="Overall" ? "Overall" : kit;
+
+  showPlayers();
+}
+
+
+function getTier(player){
+
+  if(currentKit==="Overall"){
+
+    let tiers=[
+      player.Sword,
+      player.Axe,
+      player.Pot,
+      player.NethPot,
+      player.UHC,
+      player.SMP,
+      player.Crystal,
+      player.Mace
+    ];
+
+    let ranked=tiers.filter(x=>x!=="Unranked");
+
+    if(!ranked.length) return "Unranked";
+
+    return ranked[0];
+  }
+
+  return player[currentKit];
+}
+
+
+function showPlayers(){
+
+  let search=
+    document.getElementById("search").value.toLowerCase();
+
+  let list=players.filter(p=>
+    p.name.toLowerCase().includes(search) ||
+    p.ign.toLowerCase().includes(search)
+  );
+
+  list.sort((a,b)=>b.points-a.points);
+
+  let html="";
+
+  list.forEach((p,i)=>{
+
+    let tier=getTier(p);
+
+    let tierClass=
+      tier==="Unranked" ? "" : tier;
+
+    html+=`
+
+    <tr>
+
+      <td>${i+1}</td>
+
+      <td>
+        <div class="player" onclick="profile('${p.name}')">
+          ${p.name}
+        </div>
+        <small style="color:#666">${p.ign}</small>
+      </td>
+
+      <td class="region">${p.region}</td>
+
+      <td>
+        <span class="tier ${tierClass}">
+          ${tier}
+        </span>
+      </td>
+
+      <td>${p.points}</td>
+
+      <td>
+        <button class="delete"
+          onclick="deletePlayer(${players.indexOf(p)})">
+          Delete
+        </button>
+      </td>
+
+    </tr>
+
+    `;
+  });
+
+  document.getElementById("players").innerHTML=
+    html || `
+      <tr>
+        <td colspan="6"
+          style="text-align:center;color:#666;padding:40px">
+          No players added yet.
+        </td>
+      </tr>
+    `;
+}
+
+
+function deletePlayer(index){
+
+  if(confirm("Delete this player?")){
+
+    players.splice(index,1);
+
+    save();
+
+    showPlayers();
+  }
+}
+
+
+function profile(name){
+
+  let p=players.find(x=>x.name===name);
+
+  if(!p)return;
+
+  alert(
+`BLAST TIER PLAYER
+
+Name: ${p.name}
+IGN: ${p.ign}
+Region: ${p.region}
+Points: ${p.points}
+
+Sword: ${p.Sword}
+Axe: ${p.Axe}
+Pot: ${p.Pot}
+NethPot: ${p.NethPot}
+UHC: ${p.UHC}
+SMP: ${p.SMP}
+Crystal: ${p.Crystal}
+Mace: ${p.Mace}`
+  );
+}
+
+
+showPlayers();
+
+</script>
+
+</body>
+</html>
