@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BlastTier Rankings</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="topbar">
+<a class="brand" href="index.html"><span class="brand-mark">B</span><span>Blast<span>Tier</span></span></a>
+<nav><a href="index.html">Home</a><a class="active" href="rankings.html">Rankings</a><a href="chat.html">Open Chat</a><a href="players.html">Players</a><a href="chat.html">Chat</a><a href="add-kit.html">+ Add Kit</a><a href="add-tier.html">+ Add Tier</a></nav>
+<div class="profile">●</div></header>
+
+<main class="rank-page">
+<div class="kit-tabs" id="kitTabs"></div>
+<div class="toolbar"><div><button class="info">ⓘ Information</button></div><div class="server"><b>PVP</b><span>SERVER IP<br><strong>blasttier.club</strong></span><button>◉</button></div></div>
+<div class="rank-head"><span>#</span><span>PLAYER</span><span>REGION</span><span>TIERS</span></div>
+<div id="rankingRows"></div>
+<div class="pager"><span id="countText"></span><div><button>‹</button><button class="sel">1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>…</button><button>250</button><button>›</button></div></div>
+</main>
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>renderRankings());
+</script>
+</body></html>

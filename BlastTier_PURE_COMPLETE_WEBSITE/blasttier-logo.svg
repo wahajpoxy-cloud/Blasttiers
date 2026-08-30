@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="110" viewBox="0 0 520 110">
+<rect width="520" height="110" rx="18" fill="#0d1722"/>
+<path d="M35 18h55L70 48h27L42 94l11-35H29z" fill="#168cff"/>
+<text x="112" y="74" font-family="Arial,sans-serif" font-size="54" font-weight="900" fill="#fff">BLAST</text>
+<text x="330" y="74" font-family="Arial,sans-serif" font-size="54" font-weight="900" fill="#168cff">TIER</text>
+</svg>
